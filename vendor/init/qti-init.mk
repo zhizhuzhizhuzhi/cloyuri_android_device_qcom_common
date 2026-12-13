@@ -27,6 +27,12 @@ PRODUCT_COPY_FILES += \
     $(QCOM_COMMON_PATH)/vendor/init/init.qcom.post_boot.sh:$(TARGET_COPY_OUT_VENDOR)/bin/init.qcom.post_boot.sh
 endif
 
+# The v1 tasks and swappiness files do not exist on a unified memory hierarchy.
+ifneq ($(TARGET_QTI_UNIFIED_MEMORY_CGROUP),true)
+PRODUCT_COPY_FILES += \
+    $(QCOM_COMMON_PATH)/vendor/init/init.qti.memcg-v1.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.qti.memcg-v1.rc
+endif
+
 # Init
 PRODUCT_PACKAGES += \
     init.aospa.perf.common.rc \
