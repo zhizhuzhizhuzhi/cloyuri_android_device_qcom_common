@@ -14,9 +14,10 @@ BOARD_VENDOR_QCOM_GPS_LOC_API_HARDWARE := default
 # Inherit the GPS HAL.
 $(call inherit-product-if-exists, hardware/qcom/gps/gps_vendor_product.mk)
 
-# Overlays
-PRODUCT_PACKAGES += \
-    QCOMGPSFrameworksOverlay
+# The chipset provider is a fallback. Keep GNSS and its permissions in either case.
+ifneq ($(TARGET_PROVIDES_NETWORK_LOCATION),true)
+PRODUCT_PACKAGES += QCOMGPSFrameworksOverlay
+endif
 
 # Permissions
 PRODUCT_COPY_FILES += \

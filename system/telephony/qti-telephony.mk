@@ -8,8 +8,6 @@ SYSTEM_EXT_MANIFEST_FILES += $(QCOM_COMMON_PATH)/system/telephony/atcmdfwd-saidl
 
 # Properties
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
-    net.tethering.noprovisioning=true \
-    persist.sys.fflag.override.settings_network_and_internet_v2=true \
     persist.vendor.cne.feature=1 \
     persist.vendor.data.mode=concurrent \
     persist.vendor.dpm.feature=11 \
@@ -29,5 +27,10 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += \
     persist.vendor.ims.disableQXDMLogs=1
 endif
 
-# Get non-open-source specific aspects.
-$(call inherit-product-if-exists, vendor/qcom/common/system/telephony/telephony-vendor.mk)
+# Keep the generated list intact. Route only its sample tools to debug builds.
+-include vendor/qcom/common/system/telephony/telephony-vendor.mk
+
+qti_diag_samples := diag_callback_sample_system diag_dci_sample_system test_diag_system
+PRODUCT_PACKAGES_DEBUG := $(PRODUCT_PACKAGES_DEBUG) $(filter $(qti_diag_samples),$(PRODUCT_PACKAGES))
+PRODUCT_PACKAGES := $(filter-out $(qti_diag_samples),$(PRODUCT_PACKAGES))
+qti_diag_samples :=

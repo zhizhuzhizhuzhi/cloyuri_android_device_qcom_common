@@ -632,18 +632,30 @@ install_symlink {
 
 mkdir {
     name: "vendor_bt_firmware_mountpoint",
+    enabled: select(soong_config_variable("qcom_mounts", "make_mountpoints"), {
+        true: false,
+        default: true,
+    }),
     dir: "bt_firmware",
     vendor: true,
 }
 
 mkdir {
     name: "vendor_dsp_mountpoint",
+    enabled: select(soong_config_variable("qcom_mounts", "make_mountpoints"), {
+        true: false,
+        default: true,
+    }),
     dir: "dsp",
     vendor: true,
 }
 
 mkdir {
     name: "vendor_firmware_mnt_mountpoint",
+    enabled: select(soong_config_variable("qcom_mounts", "make_mountpoints"), {
+        true: false,
+        default: true,
+    }),
     dir: "firmware_mnt",
     vendor: true,
 }

@@ -17,9 +17,13 @@ PRODUCT_PACKAGES += \
     TelecommResCommon_Sys \
     TelephonyResCommon_Sys \
     UwbResCommon_Sys \
+    WifiResCommon_Sys
+
+ifneq ($(TARGET_USES_AOSP_OVERLAY_TARGETS),true)
+PRODUCT_PACKAGES += \
     UwbResCommonMainline_Sys \
-    WifiResCommon_Sys \
     WifiResCommonMainline_Sys
+endif
 
 PRODUCT_COPY_FILES += \
     device/qcom/common/system/overlay/partition_order.xml:$(TARGET_COPY_OUT_PRODUCT)/overlay/partition_order.xml

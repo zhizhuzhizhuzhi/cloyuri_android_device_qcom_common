@@ -22,9 +22,10 @@ PRODUCT_HAS_GADGET_HAL := true
 endif
 
 ifeq ($(PRODUCT_HAS_GADGET_HAL),true)
-PRODUCT_PACKAGES += \
-    NcmTetheringOverlay \
-    NcmTetheringOverlayMainline
+PRODUCT_PACKAGES += NcmTetheringOverlay
+ifneq ($(TARGET_USES_AOSP_OVERLAY_TARGETS),true)
+PRODUCT_PACKAGES += NcmTetheringOverlayMainline
+endif
 endif
 
 PRODUCT_COPY_FILES += \

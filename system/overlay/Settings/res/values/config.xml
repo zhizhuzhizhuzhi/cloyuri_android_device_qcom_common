@@ -71,16 +71,6 @@ IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
         <item>265</item>
     </integer-array>
 
-    <!-- Mobile network settings screen, title of Backup calling setting.  [CHAR LIMIT=NONE] -->
-    <string name="backup_calling_settings_title">Voice Over Cellular Internet</string>
-
-    <!-- Backup calling summary.  [CHAR LIMIT=NONE] -->
-    <string name="backup_calling_setting_summary">Extended voice coverage over cellular internet.\nDisclaimer: Charges associated with data plan usage may ensue</string>
-
-    <!-- List of synonyms for the cross SIM calling titles,
-         used to match in settings search [CHAR LIMIT=NONE] -->
-    <string name="keywords_backup_calling">Voice Over Cellular Internet</string>
-
     <!-- Max network scan search time in seconds -->
     <integer name="config_network_scan_helper_max_search_time_sec">254</integer>
 </resources>

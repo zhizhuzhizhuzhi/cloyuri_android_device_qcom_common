@@ -33,6 +33,12 @@ PRODUCT_COPY_FILES += \
     $(QCOM_COMMON_PATH)/vendor/init/init.qti.memcg-v1.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.qti.memcg-v1.rc
 endif
 
+# Legacy auxiliary daemons are absent on boards using newer HALs.
+ifneq ($(TARGET_QTI_LEGACY_AUX_DAEMONS),false)
+PRODUCT_COPY_FILES += \
+    $(QCOM_COMMON_PATH)/vendor/init/init.qcom.optional.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.qcom.optional.rc
+endif
+
 # Init
 PRODUCT_PACKAGES += \
     init.aospa.perf.common.rc \

@@ -40,9 +40,6 @@
          CPHS4_2.WW6, CPHS B.4.7.1 for more information -->
     <bool name="csp_enabled">true</bool>
 
-    <!-- Show Preferred Network Type options in No SIM case -->
-    <bool name="config_no_sim_display_network_modes">true</bool>
-
     <!-- Show RTT option in Accessibility menu -->
     <bool name="config_support_rtt">true</bool>
 
@@ -51,9 +48,6 @@
 
     <!-- String indicating the package name of the device ImsService implementation for RCS -->
     <string name="config_ims_rcs_package">vendor.qti.imsrcs</string>
-
-    <!-- Package name for the call-based number verification app -->
-    <string name="platform_number_verification_package" translatable="false">com.google.android.gms</string>
 
     <!-- String indicating the package name of the device GbaService implementation. -->
     <string name="config_gba_package" translatable="false">com.qualcomm.qti.uimGbaApp</string>
